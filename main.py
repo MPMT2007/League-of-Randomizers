@@ -176,8 +176,8 @@ runes = {
 difficulty = 0
 build = {}
 MainRuneTree = ""
+PrimaryRunes = []
 seconderyRuneTree = ""
-seconderyRows = []
 seconderyRunes = []
 StatShards = []
 
@@ -188,20 +188,25 @@ def leagOfRand(difficulty):
     build.clear()
     seconderyRunes.clear()
     StatShards.clear()
+    PrimaryRunes.clear()    
     
     MainRuneTree = random.choice(list(key for key in runes.keys() if key != "Stat Shards"))
+    
+    Keystone = random.choice(list(runes[MainRuneTree]["keystones"]))
+    
+    for row in ["row_1","row_2","row_3"]:
+        PrimaryRunes.append(random.choice(list(runes[MainRuneTree][row].keys())))
     
     seconderyRuneTree = random.choice(
         list(key for key in runes.keys() if key != "Stat Shards" and key != MainRuneTree))
     
-    seconderyRows = random.sample(["row_1","row_2","row_3"],2)
-    for row in seconderyRows :
+    for row in random.sample(["row_1","row_2","row_3"],2) :
         seconderyRunes.append(random.choice(list(runes[seconderyRuneTree][row].keys())))
     
-    Slots = list(runes["Stat Shards"].keys())
-    print(Slots)
-    for Slot in Slots:
+    for Slot in list(runes["Stat Shards"].keys()):
         StatShards.append(random.choice(list(runes["Stat Shards"][Slot].keys())))
+
+ 
 
     if difficulty == 0 : 
         return "dude why use this app?"
@@ -230,6 +235,26 @@ def leagOfRand(difficulty):
         build["Secondery Rune Tree"] = seconderyRuneTree
         build["Secondery Runes"] = seconderyRunes
         build["Stat Shard"] = StatShards
+        
+    elif difficulty == 6:
+        build["Champion"] = random.choice(champs)
+        build["Rune Tree"] = MainRuneTree
+        build["Primary Runes"] = PrimaryRunes
+        build["Secondery Rune Tree"] = seconderyRuneTree
+        build["Secondery Runes"] = seconderyRunes
+        build["Stat Shard"] = StatShards
+        
+    elif difficulty == 7:
+        build["Champion"] = random.choice(champs)
+        build["Rune Tree"] = MainRuneTree
+        build["Keystone"] = Keystone
+        build["Primary Runes"] = PrimaryRunes
+        build["Secondery Rune Tree"] = seconderyRuneTree
+        build["Secondery Runes"] = seconderyRunes
+        build["Stat Shard"] = StatShards
+        
+        
+    
         
         
     return build
