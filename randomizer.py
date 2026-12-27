@@ -174,21 +174,17 @@ runes = {
 }
 
 difficulty = 0
-build = {}
-MainRuneTree = ""
-PrimaryRunes = []
-seconderyRuneTree = ""
-seconderyRunes = []
-StatShards = []
-
 
 def leagOfRand(difficulty):
     
+    build = {}
+    MainRuneTree = ""
+    PrimaryRunes = []
+    seconderyRuneTree = ""
+    seconderyRunes = []
+    StatShards = []
+    
     random.shuffle(champs)
-    build.clear()
-    seconderyRunes.clear()
-    StatShards.clear()
-    PrimaryRunes.clear()    
     
     MainRuneTree = random.choice(list(key for key in runes.keys() if key != "Stat Shards"))
     
@@ -261,7 +257,33 @@ def leagOfRand(difficulty):
 
 
 
-while True:    
-    print("")
-    difficulty = int(input())
-    print(leagOfRand(difficulty))
+
+   
+print("""\n
+        Wellcome to League Of Randomizer
+        Chose a Difficulty and get the Randomized Build
+            1. Champ only
+            2. Champ and Main Rune Tree
+            3. Champ Main Rune Tree And Secondery Rune Tree
+            4. Champ Main Rune Tree And Secondery Runes
+            5. Champ Main Runes And Tree And Secondery Runes
+            6. Champ Main Runes And Tree Secondery Runes And Stat Shards
+            7. Champ Main Keystone And Runes Secondery Runes And Stat Shards
+            8. About The App
+            9. Exit""")
+difficulty = int(input(">>>"))
+if difficulty >= 0 and difficulty <= 7: 
+        print(leagOfRand(difficulty))
+elif difficulty == 8:
+    print("""\nI Mpmt2007 Built This to Make a suffering game more Sufferable 
+some of this builds even faker cant play with them cause they just dont work
+but its fun atleast
+2026/12/27""")
+elif difficulty == 9:
+    On = False
+
+else : 
+    print("\nwrong input") 
+
+if __name__ == "__main__":
+    print(leagOfRand(7))
