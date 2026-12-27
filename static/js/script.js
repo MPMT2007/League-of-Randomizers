@@ -6,7 +6,6 @@ const difficulty = document.getElementById("difficulty");
 const version = "16.24.1";
 const base = `https://ddragon.leagueoflegends.com/cdn/${version}`;
 
-// دریافت اطلاعات Champion و Rune فقط یک بار
 const dataPromise = Promise.all([
     fetch(`${base}/data/en_US/champion.json`).then(r => r.json()),
     fetch(`${base}/data/en_US/runesReforged.json`).then(r => r.json())
