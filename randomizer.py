@@ -284,5 +284,3 @@ elif difficulty == 9:
 else : 
     print("\nwrong input") """
 
-if __name__ == "__main__":
-    print(leagOfRand(7))

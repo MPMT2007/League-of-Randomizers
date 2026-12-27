@@ -120,3 +120,198 @@ header p {
     background-color: #111a2b;
     color: #f0e6d2;
 }
+.build-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.build-card {
+    background: #080d18;
+    border: 1px solid #785a28;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.build-card:hover {
+    border-color: #c8aa6e;
+    transform: translateY(-4px);
+}
+
+.build-card h3 {
+    color: #c8aa6e;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.build-card p {
+    color: #f0e6d2;
+    font-size: 17px;
+}
+
+.champion-image {
+    width: 90px;
+    height: 90px;
+    border-radius: 10px;
+    border: 2px solid #c8aa6e;
+    margin-bottom: 12px;
+}
+
+.build-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.build-item {
+    background: #111a2b;
+    color: #f0e6d2;
+    padding: 9px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.build-panel {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 25px;
+    background: #080d18;
+    border: 1px solid #785a28;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.champion-box {
+    text-align: center;
+    border-right: 1px solid #785a28;
+    padding-right: 20px;
+}
+
+.champion-image {
+    width: 145px;
+    height: 145px;
+    object-fit: cover;
+    border: 2px solid #c8aa6e;
+    border-radius: 10px;
+}
+
+.champion-box h2 {
+    color: #c8aa6e;
+    margin-top: 12px;
+}
+
+.champion-box p {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.rune-content {
+    min-width: 0;
+}
+
+.rune-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.rune-column {
+    min-width: 0;
+}
+
+.rune-section {
+    margin-top: 18px;
+}
+
+.rune-section h3,
+.shard-section h3 {
+    color: #c8aa6e;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.rune-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rune-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f0e6d2;
+    font-size: 13px;
+    min-width: 0;
+}
+
+.rune-row.tree {
+    font-size: 17px;
+    font-weight: bold;
+    color: #c8aa6e;
+}
+
+.rune-icon {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.rune-row.tree .rune-icon {
+    width: 43px;
+    height: 43px;
+}
+
+.shard-section {
+    margin-top: 25px;
+    border-top: 1px solid #785a28;
+    padding-top: 15px;
+}
+
+.shard-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.shard-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #111a2b;
+    padding: 7px 10px;
+    border-radius: 6px;
+    color: #aaa;
+    font-size: 11px;
+}
+
+.shard-icon {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+}
+
+@media (max-width: 650px) {
+    .build-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .champion-box {
+        border-right: none;
+        border-bottom: 1px solid #785a28;
+        padding: 0 0 20px;
+    }
+
+    .rune-columns {
+        grid-template-columns: 1fr;
+    }
+}
