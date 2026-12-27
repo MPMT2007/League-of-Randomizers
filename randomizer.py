@@ -270,17 +270,9 @@ print("""\n
             7. Champ Main Keystone And Runes Secondery Runes And Stat Shards
             8. About The App
             9. Exit""")
-"""difficulty = int(input(">>>"))
-if difficulty >= 0 and difficulty <= 7: 
-        print(leagOfRand(difficulty))
+"""
 elif difficulty == 8:
     print(\nI Mpmt2007 Built This to Make a suffering game more Sufferable 
 some of this builds even faker cant play with them cause they just dont work
 but its fun atleast
-2026/12/27)
-elif difficulty == 9:
-    On = False
-
-else : 
-    print("\nwrong input") """
-
+2026/12/27)"""
