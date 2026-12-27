@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>League of Randomizer</title>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>LEAGUE OF RANDOMIZER</h1>
+        <p>Discover your next impossible build.</p>
+    </header>
+
+    <main class="generator">
+        <h2>Random Build Generator</h2>
+
+        <button class="generate-btn" id="generateBtn">
+            GENERATE BUILD
+        </button>
+        <div id ="result" class="result">
+            your random build will apear here.
+        </div>
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
