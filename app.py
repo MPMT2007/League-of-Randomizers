@@ -1,4 +1,4 @@
-from flask import Flask , render_template , jsonify
+from flask import Flask , render_template , jsonify , request
 from randomizer import leagOfRand
 
 app = Flask(__name__)
@@ -9,7 +9,8 @@ def home():
 
 @app.route("/generate")
 def generate():
-    build = leagOfRand(7)
+    difficulty = request.args.get("difficulty", default=1, type=int)
+    build = leagOfRand(difficulty)
     return jsonify(build)
 
 
