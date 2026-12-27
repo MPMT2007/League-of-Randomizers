@@ -179,6 +179,7 @@ MainRuneTree = ""
 seconderyRuneTree = ""
 seconderyRows = []
 seconderyRunes = []
+StatShards = []
 
 
 def leagOfRand(difficulty):
@@ -186,6 +187,8 @@ def leagOfRand(difficulty):
     random.shuffle(champs)
     build.clear()
     seconderyRunes.clear()
+    StatShards.clear()
+    
     MainRuneTree = random.choice(list(key for key in runes.keys() if key != "Stat Shards"))
     
     seconderyRuneTree = random.choice(
@@ -194,6 +197,11 @@ def leagOfRand(difficulty):
     seconderyRows = random.sample(["row_1","row_2","row_3"],2)
     for row in seconderyRows :
         seconderyRunes.append(random.choice(list(runes[seconderyRuneTree][row].keys())))
+    
+    Slots = list(runes["Stat Shards"].keys())
+    print(Slots)
+    for Slot in Slots:
+        StatShards.append(random.choice(list(runes["Stat Shards"][Slot].keys())))
 
     if difficulty == 0 : 
         return "dude why use this app?"
@@ -215,6 +223,13 @@ def leagOfRand(difficulty):
         build["Rune Tree"] = MainRuneTree
         build["Secondery Rune Tree"] = seconderyRuneTree
         build["Secondery Runes"] = seconderyRunes
+    
+    elif difficulty == 5:
+        build["Champion"] = random.choice(champs)
+        build["Rune Tree"] = MainRuneTree
+        build["Secondery Rune Tree"] = seconderyRuneTree
+        build["Secondery Runes"] = seconderyRunes
+        build["Stat Shard"] = StatShards
         
         
     return build
