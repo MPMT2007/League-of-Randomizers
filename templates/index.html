@@ -2,6 +2,8 @@
 <html lang="en">
 
 <head>
+    <link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/favicon.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,16 +22,26 @@
 
     <main class="generator">
         <h2>Random Build Generator</h2>
+        
 
-        <label for="difficulty">Choose Difficulty:</label>
+        <div class="champion-toggle">
+        <span>Random Champion</span>
+
+        <label class="switch">
+            <input type="checkbox" id="championToggle" checked>
+            <span class="slider"></span>
+        </label>
+        </div>
+
+        <label class = "plaintext" for="difficulty">Choose Difficulty:</label>
 
         <select id="difficulty" class = "difficulty-select">
             <option value="1"selected>Champ only</option>
-            <option value="2">Champ Main Tree</option>
-            <option value="3">Champ Main and Secondery Tree</option>
-            <option value="4">Champ Main Tree and Secondery runes</option>
-            <option value="5">Champ Main Tree Secondery runes And Stat Shards </option>
-            <option value="6">Champ Main runes Secondery runes And Stat Shards </option>
+            <option value="2">Main Tree</option>
+            <option value="3">Main and Secondery Tree</option>
+            <option value="4">Main Tree and Secondery runes</option>
+            <option value="5">Main Tree Secondery runes And Stat Shards </option>
+            <option value="6">Main runes Secondery runes And Stat Shards </option>
             <option value="7">Do you want your account Banned?</option>
         </select>
 

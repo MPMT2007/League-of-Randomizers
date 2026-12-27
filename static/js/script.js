@@ -2,6 +2,7 @@
 const button = document.getElementById("generateBtn");
 const result = document.getElementById("result");
 const difficulty = document.getElementById("difficulty");
+const championToggle = document.getElementById("championToggle");
 
 const version = "16.24.1";
 const base = `https://ddragon.leagueoflegends.com/cdn/${version}`;
@@ -104,35 +105,37 @@ function showBuild(build, champions, trees) {
     const panel = document.createElement("div");
     panel.className = "build-panel";
 
-    // Champion on the left
-    const champion = Object.values(champions.data)
-        .find(item => item.name === build.Champion);
+    if (build.Champion){
+        const champion = Object.values(champions.data)
+            .find(item => item.name === build.Champion);
 
-    const championBox = document.createElement("div");
-    championBox.className = "champion-box";
+        const championBox = document.createElement("div");
+        championBox.className = "champion-box";
 
-    if (champion) {
-        addImage(
-            championBox,
-            `${base}/img/champion/${champion.image.full}`,
-            "champion-image",
-            build.Champion
-        );
+        if (champion) {
+            addImage(
+                championBox,
+                `${base}/img/champion/${champion.image.full}`,
+                "champion-image",
+                build.Champion
+            );
+        }
+
+        const championName = document.createElement("h2");
+        championName.textContent = build.Champion;
+        championBox.appendChild(championName);
+
+        const championLabel = document.createElement("p");
+        championLabel.textContent = "CHAMPION";
+        championBox.appendChild(championLabel);
+
+        panel.appendChild(championBox);
     }
-
-    const championName = document.createElement("h2");
-    championName.textContent = build.Champion;
-    championBox.appendChild(championName);
-
-    const championLabel = document.createElement("p");
-    championLabel.textContent = "CHAMPION";
-    championBox.appendChild(championLabel);
-
-    panel.appendChild(championBox);
 
     // Runes on the right
     const runeContent = document.createElement("div");
     runeContent.className = "rune-content";
+
 
     const primary = document.createElement("div");
     primary.className = "rune-column";
@@ -173,10 +176,14 @@ function showBuild(build, champions, trees) {
     const runeColumns = document.createElement("div");
     runeColumns.className = "rune-columns";
     runeColumns.append(primary, secondary);
-
+    
     runeContent.appendChild(runeColumns);
 
-    // Stat shards
+    if (!build["Secondery Rune Tree"] && !build["Secondery Runes"]) {
+    runeColumns.classList.add("single-column");
+}
+
+
     if (build["Stat Shard"]) {
         const shardSection = document.createElement("section");
         shardSection.className = "shard-section";
@@ -223,12 +230,14 @@ button.addEventListener("click", async function () {
 
     try {
         const response = await fetch(
-            `/generate?difficulty=${difficulty.value}`
+            `/generate?difficulty=${difficulty.value}&include_champion=${championToggle.checked}`
         );
 
-        if (!response.ok) {
-            throw new Error("Server error");
-        }
+    if (!response.ok) {
+        const errorData = await response.json();
+        result.textContent = errorData.error || "Server error";
+        return;
+    }
 
         const build = await response.json();
         const [champions, trees] = await dataPromise;
@@ -236,7 +245,7 @@ button.addEventListener("click", async function () {
         showBuild(build, champions, trees);
 
     } catch (error) {
-        result.textContent = "Something went wrong!";
+        result.textContent = error.message;
         console.error(error);
     }
 });
